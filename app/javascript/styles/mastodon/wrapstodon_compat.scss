@@ -1,0 +1,41 @@
+// lycodon: v4.6のWrapstodon用CSS Modulesが前提とする--color-*トークンと
+// [data-color-scheme]を、4.5のテーマ構造に与える。v4.6系をマージするときに削除する。
+
+:root {
+  // 旧annual_reports.scssから移設。components.scssとmastodon-light/diff.scssが参照する
+  --indigo-1: #17063b;
+  --indigo-2: #2f0c7a;
+  --indigo-3: #562cfc;
+  --indigo-5: #858afa;
+  --indigo-6: #cccfff;
+  --lime: #baff3b;
+  --goldenrod-2: #ffc954;
+
+  // 暗色ラッパーの外で参照されるトークン
+  --color-bg-media-base: #000; // モーダル背景（.modal-root__overlayのインラインstyle）
+  --color-bg-brand-soft: #3d317c; // ナビ項目のバッジ（.navItemBadge）
+}
+
+[data-color-scheme='dark'],
+#wrapstodon {
+  --color-text-primary: #eeedf3;
+  --color-text-secondary: #b2b1c8;
+  --color-text-brand-soft: color-mix(in oklab, #eeedf3, #a5abfd);
+  --color-bg-primary: #181820;
+  --color-bg-secondary: #21212c;
+  --color-bg-brand-soft: #3d317c;
+  --color-bg-media-base: #000;
+  --color-border-primary: #3a3a50;
+}
+
+// 旧annual_reports.scssから移設（annual_report通知用）
+.notification-group--annual-report {
+  .notification-group__icon {
+    color: var(--lime);
+  }
+
+  .notification-group__main .link-button {
+    font-weight: 500;
+    color: var(--lime);
+  }
+}

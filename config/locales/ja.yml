@@ -825,6 +825,7 @@ ja:
         publish_statistics: 統計情報を公開する
         title: 見つける
         trends: トレンド
+        wrapstodon: Wrapstodon
       domain_blocks:
         all: 誰にでも許可
         disabled: 誰にも許可しない
@@ -2102,3 +2103,6 @@ ja:
     not_supported: このブラウザはセキュリティキーに対応していないようです
     otp_required: セキュリティキーを使用するには、まず二要素認証を有効にしてください。
     registered_on: "%{date}に登録"
+  wrapstodon:
+    description: "%{name}さんの今年のMastodonでの活動を見てみましょう！"
+    title: "%{name}さんのWrapstodon %{year}"

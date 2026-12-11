@@ -8,7 +8,7 @@ import CelebrationIcon from '@/material-icons/400-24px/celebration.svg?react';
 import { openModal } from 'mastodon/actions/modal';
 import { Icon } from 'mastodon/components/icon';
 import type { NotificationGroupAnnualReport } from 'mastodon/models/notification_group';
-import { useAppDispatch } from 'mastodon/store';
+import { useAppDispatch, useAppSelector } from 'mastodon/store';
 
 export const NotificationAnnualReport: React.FC<{
   notification: NotificationGroupAnnualReport;
@@ -16,6 +16,14 @@ export const NotificationAnnualReport: React.FC<{
 }> = ({ notification: { annualReport }, unread }) => {
   const dispatch = useAppDispatch();
   const year = annualReport.year;
+
+  // lycodon: 新しいモーダルはキャンペーン中の年のレポートしか表示できないので、
+  // それ以外の年の通知では表示ボタンを出さない
+  const campaign = useAppSelector((state) => state.annualReport);
+  const canOpen =
+    campaign.year?.toString() === year &&
+    !!campaign.state &&
+    campaign.state !== 'ineligible';
 
   const handleClick = useCallback(() => {
     dispatch(
@@ -47,12 +55,14 @@ export const NotificationAnnualReport: React.FC<{
             values={{ year }}
           />
         </p>
-        <button onClick={handleClick} className='link-button'>
-          <FormattedMessage
-            id='notification.annual_report.view'
-            defaultMessage='View #Wrapstodon'
-          />
-        </button>
+        {canOpen && (
+          <button type='button' onClick={handleClick} className='link-button'>
+            <FormattedMessage
+              id='notification.annual_report.view'
+              defaultMessage='View #Wrapstodon'
+            />
+          </button>
+        )}
       </div>
     </div>
   );

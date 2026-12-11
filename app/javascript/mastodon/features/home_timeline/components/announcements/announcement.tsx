@@ -29,10 +29,10 @@ export const Announcement: FC<AnnouncementProps> = ({
   // Dismiss announcement when it becomes active.
   const dispatch = useAppDispatch();
   useEffect(() => {
-    if (selected && !read) {
+    if (active && !read) {
       dispatch(dismissAnnouncement(id));
     }
-  }, [selected, id, dispatch, read]);
+  }, [active, id, dispatch, read]);
 
   // But visually show the announcement as read only when it goes out of view.
   const [unread, setUnread] = useState(!read);

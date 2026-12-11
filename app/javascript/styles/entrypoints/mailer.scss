@@ -99,13 +99,9 @@ table + p {
 // Account
 .email-account-banner-table {
   background-color: #f3f2f5;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
 }
 
 .email-account-banner-td {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
   height: 140px;
   vertical-align: bottom;
   background-position: center !important;
@@ -125,7 +121,6 @@ table + p {
   width: auto;
   margin: 0;
   overflow: hidden;
-  border-radius: 8px;
   border-collapse: separate;
   background-color: #fff;
   border: 2px solid #fff;
@@ -134,7 +129,6 @@ table + p {
     display: block;
     max-width: 100%;
     border: none;
-    border-radius: 6px;
   }
 }
 
@@ -526,7 +520,6 @@ table + p {
   margin: 0;
   max-width: 100%;
   border-collapse: separate;
-  border-radius: 8px;
   background-color: #6364ff;
 }
 
@@ -539,7 +532,6 @@ table + p {
 
 .email-btn-a {
   display: block;
-  border-radius: 8px;
   padding-left: 35px;
   padding-right: 35px;
   padding-top: 10px;
@@ -562,7 +554,6 @@ table + p {
   img {
     width: 48px;
     height: 48px;
-    border-radius: 8px;
     overflow: hidden;
   }
 }
@@ -573,7 +564,6 @@ table + p {
   img {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
     overflow: hidden;
   }
 }
@@ -672,7 +662,6 @@ table + p {
   color: #17063b;
 
   img {
-    border-radius: 8px;
   }
 
   a {
@@ -704,7 +693,6 @@ table + p {
 // Purple frame for emphasis
 .email-frame-table {
   background-color: #efefff;
-  border-radius: 8px;
 }
 
 .email-frame-td {
@@ -866,7 +854,6 @@ table + p {
   vertical-align: top;
 
   img {
-    border-radius: 8px;
   }
 }
 

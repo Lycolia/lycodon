@@ -20,12 +20,12 @@
     - if use_mask_icon?
       %link{ rel: 'mask-icon', href: frontend_asset_path('images/logo-symbol-icon.svg'), color: '#6364FF' }/
     %link{ rel: 'manifest', href: manifest_path(format: :json) }/
-    = theme_color_tags current_theme
+    = theme_color_tags page_theme
     %meta{ name: 'mobile-web-app-capable', content: 'yes' }/
 
     %title= html_title
 
-    = theme_style_tags current_theme
+    = theme_style_tags page_theme
     = vite_client_tag
     = vite_react_refresh_tag
     = vite_polyfills_tag

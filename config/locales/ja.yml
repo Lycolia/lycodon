@@ -2103,3 +2103,6 @@ ja:
     not_supported: このブラウザはセキュリティキーに対応していないようです
     otp_required: セキュリティキーを使用するには、まず二要素認証を有効にしてください。
     registered_on: "%{date}に登録"
+  wrapstodon:
+    description: "%{name}さんの今年のMastodonでの活動を見てみましょう！"
+    title: "%{name}さんのWrapstodon %{year}"

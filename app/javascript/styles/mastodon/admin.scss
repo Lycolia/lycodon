@@ -1597,12 +1597,6 @@ a.sparkline {
     padding-inline-start: 15px * 2 + 40px;
     border: 1px solid var(--background-border-color);
 
-    &:first-child {
-    }
-
-    &:last-child {
-    }
-
     &__avatar {
       position: absolute;
       inset-inline-start: 15px;

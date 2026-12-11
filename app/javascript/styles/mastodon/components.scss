@@ -4707,9 +4707,6 @@ a.status-card {
   font-size: 16px;
   padding: 0 15px;
 
-  &:last-child {
-  }
-
   &:hover {
     color: lighten($darker-text-color, 4%);
   }
@@ -8005,11 +8002,6 @@ a.status-card {
   }
 }
 
-.scrollable .account-card__header {
-  img {
-  }
-}
-
 .scrollable .account-card__bio::after {
   background: linear-gradient(to left, var(--background-color), transparent);
 }
@@ -8569,9 +8561,6 @@ noscript {
         border: 1px solid color.change($valid-value-color, $alpha: 0.5);
         margin-top: -1px;
         margin-inline: -1px;
-
-        &:first-child {
-        }
 
         &:last-child {
           margin-bottom: -1px;
@@ -9746,9 +9735,6 @@ noscript {
 .privacy-policy {
   padding: 20px;
 
-  @media screen and (min-width: $no-gap-breakpoint) {
-  }
-
   &__body {
     margin-top: 20px;
   }
@@ -10111,9 +10097,6 @@ noscript {
 .about {
   padding: 20px;
   border-top: 1px solid var(--background-border-color);
-
-  @media screen and (min-width: $no-gap-breakpoint) {
-  }
 
   &__footer {
     color: $dark-text-color;

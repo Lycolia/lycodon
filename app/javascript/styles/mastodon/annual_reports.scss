@@ -1,15 +1,5 @@
 @use 'variables' as *;
 
-:root {
-  --indigo-1: #17063b;
-  --indigo-2: #2f0c7a;
-  --indigo-3: #562cfc;
-  --indigo-5: #858afa;
-  --indigo-6: #cccfff;
-  --lime: #baff3b;
-  --goldenrod-2: #ffc954;
-}
-
 .annual-report {
   flex: 0 0 auto;
   background: var(--indigo-1);
@@ -325,16 +315,5 @@
   @media screen and (max-width: $no-columns-breakpoint) {
     border-bottom: 0;
     border-radius: 16px 16px 0 0;
-  }
-}
-
-.notification-group--annual-report {
-  .notification-group__icon {
-    color: var(--lime);
-  }
-
-  .notification-group__main .link-button {
-    font-weight: 500;
-    color: var(--lime);
   }
 }

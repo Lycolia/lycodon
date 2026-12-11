@@ -49,3 +49,4 @@ export const tagHistory = new Settings('mastodon_tag_history');
 export const bannerSettings = new Settings('mastodon_banner_settings');
 export const searchHistory = new Settings('mastodon_search_history');
 export const playerSettings = new Settings('mastodon_player');
+export const wrapstodonSettings = new Settings('wrapstodon');

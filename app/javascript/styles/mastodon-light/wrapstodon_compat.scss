@@ -1,0 +1,238 @@
+// lycodon: lightテーマ内の[data-color-scheme='dark']配下を、default（暗色）テーマの
+// 見た目に戻す。値はdefaultテーマのコンパイル結果。v4.6系をマージするときに削除する。
+
+body {
+  --color-bg-brand-soft: #e0e3ff; // ナビ項目のバッジ
+}
+
+// lightがbodyで上書きしているCSS変数を暗色値に戻す
+[data-color-scheme='dark'] {
+  --dropdown-border-color: hsl(240deg, 16%, 23%);
+  --dropdown-background-color: hsla(240deg, 16%, 11%, 90%);
+  --modal-background-color: hsla(240deg, 16%, 11%, 70%);
+  --modal-background-variant-color: hsla(240deg, 16%, 19%, 70%);
+  --modal-border-color: hsl(240deg, 16%, 23%);
+  --background-border-color: hsl(240deg, 16%, 23%);
+  --background-color: hsl(240deg, 16%, 11%);
+  --background-color-tint: hsla(240deg, 16%, 11%, 90%);
+  --background-filter: none;
+  --surface-background-color: hsl(240deg, 16%, 15%);
+  --surface-variant-background-color: hsl(240deg, 16%, 19%);
+  --surface-variant-active-background-color: hsl(240deg, 16%, 23%);
+  --surface-border-color: hsl(240deg, 16%, 27%);
+  --on-surface-color: hsla(240deg, 16%, 19%, 50%);
+  --error-background-color: rgb(176, 29, 53);
+  --error-active-background-color: rgb(193, 32, 59);
+  --rich-text-container-color: rgb(87, 24, 60);
+  --rich-text-text-color: rgb(255, 175, 212);
+  --rich-text-decorations-color: rgb(128, 58, 95);
+  --nested-card-text: hsl(255deg, 25%, 88%);
+  --input-placeholder-color: hsl(240deg, 16%, 45%);
+  --input-background-color: var(--surface-variant-background-color);
+  --on-input-color: hsl(255deg, 25%, 88%);
+}
+
+// Sassで静的に埋め込まれた色。:whereで詳細度を足さずに元のセレクタを写す
+:where([data-color-scheme='dark']) {
+  // 本文とリンク
+  .status__content {
+    color: #fff;
+  }
+
+  .status__content a {
+    color: #ddd9e8;
+  }
+
+  .link-button,
+  .status__content a.unhandled-link,
+  .status__content__read-more-button,
+  .status__content__translate-button,
+  .status__wrapper--filtered__button {
+    color: #8c8dff;
+  }
+
+  .translate-button,
+  .status__relative-time,
+  .status__display-name,
+  .status__prepend,
+  .status__wrapper--filtered,
+  .loading-indicator,
+  .circular-progress,
+  .attachment-list__icon,
+  .attachment-list__list a,
+  .attachment-list.compact .icon,
+  .poll__footer,
+  .poll__link {
+    color: #606085;
+  }
+
+  .status__display-name .display-name strong,
+  .status-card__title,
+  .status-card__author {
+    color: #fff;
+  }
+
+  .status__quote-author-button,
+  .status-card,
+  .hashtag-bar,
+  .content-warning--filter {
+    color: #9c9cc9;
+  }
+
+  .content-warning--filter .filter-name,
+  .media-gallery__item-thumbnail,
+  .status-card__actions button,
+  .status-card__actions a {
+    color: #ddd9e8;
+  }
+
+  // lightでは#f5f5f5になり、白い文字を読めなくなる
+  .focusable:focus-visible {
+    background: rgb(99 100 255 / 5%);
+  }
+
+  // Button（plainとsecondary）
+  .button.button--plain,
+  .button.button-secondary {
+    color: #8c8dff;
+
+    &:active,
+    &:focus,
+    &:hover {
+      color: #a0a1ff;
+    }
+  }
+
+  .button.button-secondary {
+    border-color: #8c8dff;
+
+    &:active,
+    &:focus,
+    &:hover {
+      border-color: #a0a1ff;
+    }
+  }
+
+  // IconButton
+  .icon-button {
+    &:hover,
+    &:active,
+    &:focus-visible {
+      color: #717198;
+    }
+
+    &.disabled,
+    &:disabled {
+      color: #45455f;
+    }
+
+    &.active {
+      color: #8c8dff;
+
+      &:hover,
+      &:active,
+      &:focus-visible {
+        color: #8c8dff;
+      }
+    }
+  }
+
+  // カードとメディア
+  a.status-card,
+  .status-card a {
+    &:hover,
+    &:focus,
+    &:active {
+      .status-card__title,
+      .status-card__host,
+      .status-card__author,
+      .status-card__description {
+        color: #8c8dff;
+      }
+    }
+  }
+
+  .status-card__image {
+    background: #3a3a50;
+  }
+
+  .status-card__image-preview,
+  .media-gallery__preview {
+    background: #000;
+  }
+
+  .video-player__spoiler {
+    background: #000;
+    color: #9c9cc9;
+
+    &.active:hover,
+    &.active:active,
+    &.active:focus {
+      color: #b3b3d5;
+    }
+  }
+
+  .picture-in-picture-placeholder {
+    background: transparent;
+    border-color: var(--background-border-color);
+    color: #606085;
+
+    &:hover,
+    &:active,
+    &:focus {
+      color: #9c9cc9;
+    }
+  }
+
+  // 投票
+  .poll__chart,
+  .poll progress::-moz-progress-bar,
+  .poll progress::-webkit-progress-value {
+    background: #8c8cc0;
+  }
+
+  .poll__input {
+    &:active,
+    &:focus,
+    &:hover {
+      border-color: #acd6c1;
+    }
+
+    &.active {
+      background-color: #79bd9a;
+      border-color: #79bd9a;
+    }
+
+    &.disabled,
+    &.disabled:active,
+    &.disabled:focus,
+    &.disabled:hover {
+      border-color: #606085;
+    }
+
+    &.disabled.active {
+      background: #606085;
+    }
+  }
+
+  .poll__link:active,
+  .poll__link:focus {
+    background-color: rgb(96 96 133 / 10%);
+  }
+
+  // 単色絵文字の反転（lightは'chains'だけ、defaultは下の一覧を反転する）
+  $dark-inverted: 'back' 'copyright' 'curly_loop' 'currency_exchange' 'end'
+    'heavy_check_mark' 'heavy_division_sign' 'heavy_dollar_sign'
+    'heavy_minus_sign' 'heavy_multiplication_x' 'heavy_plus_sign' 'on'
+    'registered' 'soon' 'spider' 'telephone_receiver' 'tm' 'top' 'wavy_dash';
+
+  @each $emoji in $dark-inverted {
+    .emojione[title=':#{$emoji}:'] {
+      filter: invert(1);
+    }
+  }
+
+  .emojione[title=':chains:'] {
+    filter: none;
+  }
+}
